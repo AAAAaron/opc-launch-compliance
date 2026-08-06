@@ -1,0 +1,349 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OPC Launch Compliance Report",
+  "type": "object",
+  "required": [
+    "meta",
+    "verdict",
+    "snapshot",
+    "procedures",
+    "actions",
+    "findings",
+    "facts",
+    "unknowns",
+    "roadmap",
+    "sources"
+  ],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": [
+        "project_name",
+        "generated_at"
+      ],
+      "properties": {
+        "project_name": {
+          "type": "string"
+        },
+        "generated_at": {
+          "type": "string"
+        },
+        "report_version": {
+          "type": "string"
+        },
+        "scope": {
+          "type": "string"
+        }
+      }
+    },
+    "verdict": {
+      "type": "object",
+      "required": [
+        "status",
+        "tone",
+        "summary",
+        "subject_judgment",
+        "confidence"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "可先上线",
+            "整改后上线",
+            "需变更主体或业务模式",
+            "需专项人工复核",
+            "暂不建议上线"
+          ]
+        },
+        "tone": {
+          "type": "string",
+          "enum": [
+            "success",
+            "warning",
+            "danger",
+            "info"
+          ]
+        },
+        "summary": {
+          "type": "string"
+        },
+        "subject_judgment": {
+          "type": "string"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "高",
+            "中",
+            "低"
+          ]
+        }
+      }
+    },
+    "snapshot": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "label",
+          "value"
+        ],
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "procedures": {
+      "type": "object",
+      "required": [
+        "heading",
+        "summary_title",
+        "summary",
+        "status_label",
+        "items",
+        "note"
+      ],
+      "properties": {
+        "heading": {
+          "type": "string"
+        },
+        "summary_title": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "status_label": {
+          "type": "string"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "tag",
+              "title",
+              "answer",
+              "tone",
+              "fields"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "tag": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "answer": {
+                "type": "string"
+              },
+              "tone": {
+                "type": "string",
+                "enum": [
+                  "must",
+                  "conditional",
+                  "future",
+                  "info"
+                ]
+              },
+              "fields": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "label",
+                    "value"
+                  ],
+                  "properties": {
+                    "label": {
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "order": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "actions": {
+      "type": "object",
+      "properties": {
+        "must": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "conditional": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "recommend": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "must",
+        "conditional",
+        "recommend"
+      ]
+    },
+    "highest_risk": {
+      "type": "object"
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "category",
+          "title",
+          "level",
+          "confidence",
+          "status",
+          "conclusion",
+          "reason",
+          "evidence",
+          "actions",
+          "source_ids"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "level": {
+            "type": "string",
+            "enum": [
+              "阻塞",
+              "高",
+              "中",
+              "低",
+              "提示"
+            ]
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "高",
+              "中",
+              "低"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "明确要求",
+              "条件性要求",
+              "需要确认",
+              "未发现功能证据"
+            ]
+          },
+          "conclusion": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "actions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "source_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "trigger_condition": {
+            "type": "string"
+          },
+          "obligation_if_triggered": {
+            "type": "string"
+          },
+          "subject_eligibility": {
+            "type": "string"
+          },
+          "missing_information": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "confirmation_path": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "facts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "unknowns": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "roadmap": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "disclaimer": {
+      "type": "string"
+    }
+  }
+}
